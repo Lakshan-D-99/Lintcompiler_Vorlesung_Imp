@@ -9,17 +9,17 @@ import java.util.Arrays;
 import java.util.List;
 
 public class RdParserLispy {
-    List<Token> tokens;
-    int current;
+    private List<Token> tokens; // This List is used to store all the Tokens
+    private int current;    // For current token
 
     public Expr parserLint(List<Token> input){
         tokens = input;
         current = 0;
 
-        Expr result = parseEform();
+        Expr expr = parseEform();
         match(TokenKind.EOF);
 
-        return result;
+        return expr;
     }
 
     private Expr parseEform(){
@@ -47,8 +47,8 @@ public class RdParserLispy {
 
     // Expression to Add two or many numbers
     private Expr parseAdd(){
-        advance(); // match(TokenKind.LPAREN)
-        advance(); // match(TokenKind.RPAREN)
+        match(TokenKind.LPAREN);
+        match(TokenKind.PLUS);
 
         List<Expr> ops = new ArrayList<>();
         ops.add(parseEform() );
